@@ -1,0 +1,99 @@
+
+# Experiment 12: JWT Authentication – Test Cases
+
+## Test Case 1: User Registration
+
+**Method:** POST
+
+**URL:** http://localhost:3000/register
+
+**Body (JSON):**
+{
+    "username": "admin",
+    "password": "admin123"
+}
+
+**Expected Output:**
+{
+    "message": "User registered successfully"
+}
+
+---
+
+## Test Case 2: User Login
+
+**Method:** POST
+
+**URL:** http://localhost:3000/login
+
+**Body (JSON):**
+{
+    "username": "admin",
+    "password": "admin123"
+}
+
+**Expected Output:**
+{
+    "message": "Login successful",
+    "token": "JWT_TOKEN"
+}
+
+Copy the generated token.
+
+---
+
+## Test Case 3: Access Protected Route
+
+**Method:** GET
+
+**URL:** http://localhost:3000/profile
+
+**Authorization:** Bearer Token
+
+Paste the JWT token generated during login.
+
+**Expected Output:**
+{
+    "message": "Access granted",
+    "user": {
+        "username": "admin",
+        "iat": 1796460000,
+        "exp": 1796463600
+    }
+}
+
+---
+
+## Test Case 4: Access Without Token
+
+**Method:** GET
+
+**URL:** http://localhost:3000/profile
+
+Do not provide any token.
+
+**Expected Output:**
+{
+    "message": "Access denied. Token missing."
+}
+
+**Expected Status:** 401 Unauthorized
+
+---
+
+## Test Case 5: Access With Invalid Token
+
+**Method:** GET
+
+**URL:** http://localhost:3000/profile
+
+**Authorization:** Bearer Token
+
+Enter an invalid token.
+
+**Expected Output:**
+{
+    "message": "Invalid or expired token"
+}
+
+**Expected Status:** 403 Forbidden
